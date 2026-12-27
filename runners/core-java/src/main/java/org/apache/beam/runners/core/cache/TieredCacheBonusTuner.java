@@ -1296,7 +1296,12 @@ public final class TieredCacheBonusTuner {
   }
 
   @VisibleForTesting
-  double shadowRounds(int levelIndex) {
+  public int shadowCount() {
+    return shadows.length;
+  }
+
+  @VisibleForTesting
+  public double shadowRounds(int levelIndex) {
     return shadows[levelIndex].rounds;
   }
 
@@ -1317,7 +1322,7 @@ public final class TieredCacheBonusTuner {
   }
 
   @VisibleForTesting
-  boolean shadowTracksLarge(int levelIndex, long windowHash, int tagHash) {
+  public boolean shadowTracksLarge(int levelIndex, long windowHash, int tagHash) {
     ShadowNode n = shadows[levelIndex].nodes.get(TieredCachePolicy.cellHash(windowHash, tagHash));
     return n != null && n.large;
   }
